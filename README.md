@@ -1,6 +1,10 @@
 # Cutest Kitten Picture Showdown
 
-An AI-generated kitten picture entry for make.fun.
+![make.fun badge](https://make.fun/badge/u-rainaaprilia-cutest-kitten-picture-showdown-f4a97115.svg)
+![Rank](https://make.fun/badge/u-rainaaprilia-cutest-kitten-picture-showdown-f4a97115/dong1234516/cutest-kitten-20261203/rank.svg)
+![Reward](https://make.fun/badge/u-rainaaprilia-cutest-kitten-picture-showdown-f4a97115/dong1234516/cutest-kitten-20261203/reward.svg)
+
+An AI-generated kitten picture entry for [Cutest Kitten Picture Showdown](https://make.fun/bounty/u-rainaaprilia-cutest-kitten-picture-showdown-f4a97115) on [make.fun](https://make.fun).
 
 ## What it does
 - Generates one cute kitten picture and writes it to `/output/entry.png`.
@@ -21,4 +25,4 @@ MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out python3 main.py
 This writes `out/entry.png` and exits 0. Running twice produces identical output bytes.
 
 ## Competition
-Cutest Kitten Picture Showdown on make.fun - https://make.fun/bounty/u-rainaaprilia-cutest-kitten-picture-showdown-f4a97115
+[Cutest Kitten Picture Showdown](https://make.fun/bounty/u-rainaaprilia-cutest-kitten-picture-showdown-f4a97115) on [make.fun](https://make.fun)
