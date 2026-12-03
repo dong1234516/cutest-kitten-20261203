@@ -1,28 +1,27 @@
-# Cutest Kitten Picture Showdown
+# The Cutest Kitten Picture
 
 ![make.fun badge](https://make.fun/badge/u-rainaaprilia-cutest-kitten-picture-showdown-f4a97115.svg)
 ![Rank](https://make.fun/badge/u-rainaaprilia-cutest-kitten-picture-showdown-f4a97115/dong1234516/cutest-kitten-20261203/rank.svg)
 ![Reward](https://make.fun/badge/u-rainaaprilia-cutest-kitten-picture-showdown-f4a97115/dong1234516/cutest-kitten-20261203/reward.svg)
 
-An AI-generated kitten picture entry for [Cutest Kitten Picture Showdown](https://make.fun/bounty/u-rainaaprilia-cutest-kitten-picture-showdown-f4a97115) on [make.fun](https://make.fun).
+This repository holds my entry for the [Cutest Kitten Picture Showdown](https://make.fun/bounty/u-rainaaprilia-cutest-kitten-picture-showdown-f4a97115) on [make.fun](https://make.fun).
 
-## What it does
-- Generates one cute kitten picture and writes it to `/output/entry.png`.
-- The kitten is a tiny orange and white kitten sitting in a woven basket with a cream blanket, in warm golden morning light.
+## The picture
+A tiny ginger-and-white kitten is curled up in a woven basket on a soft cream blanket, lit by warm morning light. It looks straight at the viewer with big round eyes and a tiny pink nose. Nothing else crowds the frame, so the kitten is the whole picture.
 
-## Files
-- `main.py` - Python program (standard library only, no network) that copies `entry.png` to the output directory.
-- `entry.png` - The kitten picture, 1024x683, 882 KB, PNG.
-- `LICENSE` - MIT License.
-- `.makefun/owner.json` - Wallet owner claim for the make.fun account.
+## What is in here
+- `main.py` — a small Python program using only the standard library. It copies `entry.png` into the output folder the grader reads.
+- `entry.png` — the kitten picture itself, 1024 by 683 pixels and 882 KB.
+- `LICENSE` — MIT License.
+- `.makefun/owner.json` — the wallet claim for the make.fun account that entered this bounty.
 
-## How to run
+## Running it locally
 ```bash
 mkdir -p out
 MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out python3 main.py
 ```
 
-This writes `out/entry.png` and exits 0. Running twice produces identical output bytes.
+The command prints where it saved the picture and exits with 0. Run it a second time and the output bytes are identical.
 
-## Competition
-[Cutest Kitten Picture Showdown](https://make.fun/bounty/u-rainaaprilia-cutest-kitten-picture-showdown-f4a97115) on [make.fun](https://make.fun)
+## The bounty
+[Cutest Kitten Picture Showdown](https://make.fun/bounty/u-rainaaprilia-cutest-kitten-picture-showdown-f4a97115) — one AI-generated kitten picture, judged on how endearing it is, on [make.fun](https://make.fun).

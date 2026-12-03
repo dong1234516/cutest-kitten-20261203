@@ -1,26 +1,50 @@
 #!/usr/bin/env python3
-"""Cutest Kitten Picture Showdown entry.
+"""Kitten picture entry for make.fun.
 
-Writes the AI-generated kitten picture to /output/entry.png.
-Uses only the Python standard library, no network.
+Takes the generated kitten image that ships with this repository
+and places a copy of it where the grader expects to find it.
+Only the standard library is used, and nothing is fetched
+from the network while the program runs.
 """
+
+from pathlib import Path
 import os
-import shutil
 import sys
 
-def main():
-    bot_dir = os.environ.get("MAKEFUN_BOT_DIR", ".")
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    src = os.path.join(bot_dir, "entry.png")
-    os.makedirs(output_dir, exist_ok=True)
-    dst = os.path.join(output_dir, "entry.png")
-    shutil.copyfile(src, dst)
-    size = os.path.getsize(dst)
-    print(f"Wrote {dst} ({size} bytes)")
-    if size > 1048576:
-        print("ERROR: entry.png exceeds 1 MiB", file=sys.stderr)
-        sys.exit(1)
+IMAGE_NAME = "entry.png"
+SIZE_LIMIT = 1_048_576
+# The grader reads exactly one image, so the name must stay entry.png.
+
+
+def find_image(bot_root):
+    candidate = Path(bot_root) / IMAGE_NAME
+    if not candidate.is_file():
+        print(f"cannot find the kitten image at {candidate}", file=sys.stderr)
+        return None
+    return candidate
+
+
+def publish_image(bot_root, out_root):
+    source = find_image(bot_root)
+    if source is None:
+        return 2
+    destination_dir = Path(out_root)
+    destination_dir.mkdir(parents=True, exist_ok=True)
+    destination = destination_dir / IMAGE_NAME
+    destination.write_bytes(source.read_bytes())
+    total_bytes = destination.stat().st_size
+    print(f"kitten picture saved to {destination} ({total_bytes} bytes)")
+    if total_bytes > SIZE_LIMIT:
+        print("kitten picture is larger than the 1 MiB limit", file=sys.stderr)
+        return 1
     return 0
 
+
+def run_entry():
+    bot_root = os.environ.get("MAKEFUN_BOT_DIR", ".")
+    out_root = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    return publish_image(bot_root, out_root)
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(run_entry())
